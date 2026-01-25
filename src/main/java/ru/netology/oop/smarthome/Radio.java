@@ -1,29 +1,20 @@
 package ru.netology.oop.smarthome;
 
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+
+@Getter
+@NoArgsConstructor
 public class Radio {
 
     private int currentStationNumber;
-    private int correntVolume;
-    private int countStations;
-
-    public Radio() {
-        this.countStations = 10;
-    }
+    private int currentVolume;
+    private int countStations = 10;
 
     public Radio(int countStations) {
         if (countStations > 0) {
             this.countStations = countStations;
-        } else  {
-            this.countStations = 10;
         }
-    }
-
-    public int getCountStations() {
-        return countStations;
-    }
-
-    public int getCurrentStationNumber() {
-        return currentStationNumber;
     }
 
     public void setCurrentStationNumber(int currentStationNumber) {
@@ -36,7 +27,7 @@ public class Radio {
         if (currentStationNumber == countStations - 1) {
             currentStationNumber = 0;
         } else {
-            currentStationNumber = currentStationNumber + 1;
+            currentStationNumber++;
         }
     }
 
@@ -44,29 +35,25 @@ public class Radio {
         if (currentStationNumber == 0) {
             currentStationNumber = countStations - 1;
         } else {
-            currentStationNumber = currentStationNumber - 1;
+            currentStationNumber--;
         }
     }
 
-    public int getCorrentVolume() {
-        return correntVolume;
-    }
-
-    public void setCorrentVolume(int correntVolume) {
-        if (correntVolume >= 0 && correntVolume <= 100) {
-            this.correntVolume = correntVolume;
+    public void setCurrentVolume(int currentVolume) {
+        if (currentVolume >= 0 && currentVolume <= 100) {
+            this.currentVolume = currentVolume;
         }
     }
 
     public void increaseVolume() {
-        if (correntVolume < 100) {
-            correntVolume = correntVolume + 1;
+        if (currentVolume < 100) {
+            currentVolume++;
         }
     }
 
     public void decreaseVolume() {
-        if (correntVolume > 0) {
-            correntVolume = correntVolume - 1;
+        if (currentVolume > 0) {
+            currentVolume--;
         }
     }
 }

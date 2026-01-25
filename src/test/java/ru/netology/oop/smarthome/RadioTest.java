@@ -119,11 +119,11 @@ public class RadioTest {
     @Test
     public void shouldIncreaseVolume() {
         Radio radio = new Radio();
-        radio.setCorrentVolume(48);
+        radio.setCurrentVolume(48);
         radio.increaseVolume();
 
         int expected = 49;
-        int actual = radio.getCorrentVolume();
+        int actual = radio.getCurrentVolume();
 
         Assertions.assertEquals(expected, actual);
     }
@@ -131,11 +131,11 @@ public class RadioTest {
     @Test
     public void shouldDecreaseVolume() {
         Radio radio = new Radio();
-        radio.setCorrentVolume(75);
+        radio.setCurrentVolume(75);
         radio.decreaseVolume();
 
         int expected = 74;
-        int actual = radio.getCorrentVolume();
+        int actual = radio.getCurrentVolume();
 
         Assertions.assertEquals(expected, actual);
     }
@@ -143,11 +143,11 @@ public class RadioTest {
     @Test
     public void shouldItExceesTheMax() {
         Radio radio = new Radio();
-        radio.setCorrentVolume(100);
+        radio.setCurrentVolume(100);
         radio.increaseVolume();
 
         int expected = 100;
-        int actual = radio.getCorrentVolume();
+        int actual = radio.getCurrentVolume();
 
         Assertions.assertEquals(expected, actual);
     }
@@ -155,11 +155,11 @@ public class RadioTest {
     @Test
     public void shouldItDecreaseBelowTheMin() {
         Radio radio = new Radio();
-        radio.setCorrentVolume(0);
+        radio.setCurrentVolume(0);
         radio.decreaseVolume();
 
         int expected = 0;
-        int actual = radio.getCorrentVolume();
+        int actual = radio.getCurrentVolume();
 
         Assertions.assertEquals(expected, actual);
     }
@@ -167,10 +167,10 @@ public class RadioTest {
     @Test
     public void shouldLessThan0() {
         Radio radio = new Radio();
-        radio.setCorrentVolume(-1);
+        radio.setCurrentVolume(-1);
 
         int expected = 0;
-        int actual = radio.getCorrentVolume();
+        int actual = radio.getCurrentVolume();
 
         Assertions.assertEquals(expected, actual);
     }
@@ -178,10 +178,10 @@ public class RadioTest {
     @Test
     public void shouldAboveThan100() {
         Radio radio = new Radio();
-        radio.setCorrentVolume(101);
+        radio.setCurrentVolume(101);
 
         int expected = 0;
-        int actual = radio.getCorrentVolume();
+        int actual = radio.getCurrentVolume();
 
         Assertions.assertEquals(expected, actual);
     }
