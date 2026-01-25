@@ -1,55 +1,59 @@
 package ru.netology.oop.smarthome;
 
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+
+@Getter
+@NoArgsConstructor
 public class Radio {
 
     private int currentStationNumber;
-    private int correntVolume;
+    private int currentVolume;
+    private int countStations = 10;
 
-    public int getCurrentStationNumber() {
-        return currentStationNumber;
+    public Radio(int countStations) {
+        if (countStations > 0) {
+            this.countStations = countStations;
+        }
     }
 
-    public void setCurrentStationNumber(int stationNumber) {
-        if (stationNumber >= 0 && stationNumber <= 9) {
-            currentStationNumber = stationNumber;
+    public void setCurrentStationNumber(int currentStationNumber) {
+        if (currentStationNumber >= 0 && currentStationNumber < countStations) {
+            this.currentStationNumber = currentStationNumber;
         }
     }
 
     public void next() {
-        if (currentStationNumber == 9) {
+        if (currentStationNumber == countStations - 1) {
             currentStationNumber = 0;
         } else {
-            currentStationNumber = currentStationNumber + 1;
+            currentStationNumber++;
         }
     }
 
     public void prev() {
         if (currentStationNumber == 0) {
-            currentStationNumber = 9;
+            currentStationNumber = countStations - 1;
         } else {
-            currentStationNumber = currentStationNumber - 1;
+            currentStationNumber--;
         }
     }
 
-    public int getCorrentVolume() {
-        return correntVolume;
-    }
-
-    public void setCorrentVolume(int Volume) {
-        if (Volume >= 0 && Volume <= 100) {
-            correntVolume = Volume;
+    public void setCurrentVolume(int currentVolume) {
+        if (currentVolume >= 0 && currentVolume <= 100) {
+            this.currentVolume = currentVolume;
         }
     }
 
     public void increaseVolume() {
-        if (correntVolume < 100) {
-            correntVolume = correntVolume + 1;
+        if (currentVolume < 100) {
+            currentVolume++;
         }
     }
 
     public void decreaseVolume() {
-        if (correntVolume > 0) {
-            correntVolume = correntVolume - 1;
+        if (currentVolume > 0) {
+            currentVolume--;
         }
     }
 }
