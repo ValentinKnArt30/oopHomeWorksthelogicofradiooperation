@@ -6,6 +6,36 @@ import org.junit.jupiter.api.Test;
 public class RadioTest {
 
     @Test
+    public void shouldSetCountStatiosFromRadio() {
+        Radio radio = new Radio(15);
+
+        int expected = 15;
+        int actual = radio.getCountStations();
+
+        Assertions.assertEquals(expected, actual);
+    }
+
+    @Test
+    public void shouldSetDefaultStations() {
+        Radio radio = new Radio(0);
+
+        int expected = 10;
+        int actual = radio.getCountStations();
+
+        Assertions.assertEquals(expected, actual);
+    }
+
+    @Test
+    public void shouldSetFromNegativeNumberFromStations() {
+        Radio radio = new Radio(-6);
+
+        int expected = 10;
+        int actual = radio.getCountStations();
+
+        Assertions.assertEquals(expected, actual);
+    }
+
+    @Test
     public void shouldSetCurrentStationNumber() {
         Radio radio = new Radio();
         radio.setCurrentStationNumber(6);
